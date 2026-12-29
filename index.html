@@ -57,7 +57,7 @@
       "@type": "ItemList",
       "name": "Addons de EspaKodi para Kodi",
       "description": "Addons gratuitos para Kodi en español",
-      "numberOfItems": 8,
+      "numberOfItems": 9,
       "itemListElement": [
         {
           "@type": "ListItem", "position": 1,
@@ -170,6 +170,20 @@
             "downloadUrl": "https://loioloio.github.io/loiolog/",
             "inLanguage": "es"
           }
+        },
+        {
+          "@type": "ListItem", "position": 9,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "EspArcade",
+            "description": "14 juegos clásicos y Gamesek integrado para emulación en Kodi. Sucesor de EKGames.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Kodi",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "image": "https://espatv.github.io/img/esparcade.png",
+            "downloadUrl": "https://espakodi.github.io/esparcade/",
+            "inLanguage": "es"
+          }
         }
       ]
     }
@@ -206,6 +220,16 @@
             --shadow-md: 0 6px 18px rgba(28, 30, 26, .10);
             --shadow-lg: 0 12px 32px rgba(28, 30, 26, .18);
             --espa-grad: linear-gradient(to right, #d97070 0%, #ffe082 100%);
+            --gold-border: #d4a024;
+            --gold-glow: rgba(212, 160, 36, .32);
+            --gold-glow-strong: rgba(235, 184, 52, .52);
+            --gold-sweep: rgba(255, 214, 92, .28);
+            --gold-sweep-core: rgba(255, 245, 196, .58);
+            --gold-chip-bg: #fdf3cf;
+            --gold-chip-text: #7a5200;
+            --gold-badge-grad: linear-gradient(110deg, #b87900 0%, #f5c542 35%, #fff2b2 50%, #f5c542 65%, #b87900 100%);
+            --gold-badge-text: #2a1b00;
+            --gold-spark: #d99b00;
         }
 
         [data-theme="dark"] {
@@ -224,6 +248,16 @@
             --shadow-md: 0 6px 18px rgba(0, 0, 0, .35);
             --shadow-lg: 0 12px 32px rgba(0, 0, 0, .55);
             --espa-grad: linear-gradient(to right, #ffb3b3 0%, #ffe699 100%);
+            --gold-border: #e6b946;
+            --gold-glow: rgba(245, 197, 66, .24);
+            --gold-glow-strong: rgba(255, 219, 107, .48);
+            --gold-sweep: rgba(255, 224, 122, .16);
+            --gold-sweep-core: rgba(255, 246, 204, .40);
+            --gold-chip-bg: #362a10;
+            --gold-chip-text: #ffd86b;
+            --gold-badge-grad: linear-gradient(110deg, #c98a12 0%, #f7ca4f 35%, #fff6c9 50%, #f7ca4f 65%, #c98a12 100%);
+            --gold-badge-text: #241700;
+            --gold-spark: #ffe07a;
         }
 
         [data-palette="teal"] {
@@ -1214,6 +1248,202 @@
             flex-shrink: 0;
         }
 
+        /* Tarjeta destacada con destello dorado y etiqueta Nuevo */
+        .chip.g {
+            color: var(--gold-chip-text);
+            background: var(--gold-chip-bg);
+        }
+
+        .card.card-new {
+            position: relative;
+            border: 1.5px solid var(--gold-border);
+            box-shadow: 0 0 0 1px var(--gold-glow), 0 6px 22px var(--gold-glow);
+            background-image: linear-gradient(160deg, var(--gold-sweep) 0%, transparent 38%, transparent 100%);
+            animation: goldPulse 3.6s ease-in-out infinite;
+        }
+
+        .card.card-new::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -65%;
+            width: 55%;
+            height: 140%;
+            background: linear-gradient(115deg, transparent 0%, var(--gold-sweep) 38%, var(--gold-sweep-core) 50%, var(--gold-sweep) 62%, transparent 100%);
+            transform: skewX(-18deg);
+            pointer-events: none;
+            z-index: 2;
+            animation: goldSweep 4.8s ease-in-out infinite;
+        }
+
+        .card.card-new:hover {
+            border-color: var(--gold-border);
+            box-shadow: 0 0 0 1px var(--gold-glow-strong), 0 10px 28px var(--gold-glow-strong);
+        }
+
+        .card.card-new > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .new-icon-wrap {
+            position: relative;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .new-icon-wrap .addon-icon {
+            border-color: var(--gold-border);
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        .new-spark {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            color: var(--gold-spark);
+            pointer-events: none;
+            filter: drop-shadow(0 0 4px var(--gold-glow-strong));
+            animation: sparkleTwinkle 2.4s ease-in-out infinite;
+        }
+
+        .new-spark.s1 {
+            top: -6px;
+            right: -6px;
+        }
+
+        .new-spark.s2 {
+            bottom: -4px;
+            left: -5px;
+            width: 11px;
+            height: 11px;
+            animation-delay: 1.2s;
+        }
+
+        .badge-new {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 9px 2px 7px;
+            border-radius: 999px;
+            background: var(--gold-badge-grad);
+            background-size: 240% 100%;
+            color: var(--gold-badge-text);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px var(--gold-glow);
+            animation: badgeShimmer 3.2s linear infinite, badgeBounce 2.8s ease-in-out infinite;
+        }
+
+        .badge-new svg {
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0;
+            animation: sparkleSpin 4s ease-in-out infinite;
+        }
+
+        .card-new-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 100%;
+            margin-top: 9px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--gold-chip-text);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity .15s ease, color .15s ease;
+        }
+
+        .card-new-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .card-new-link svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        @keyframes goldSweep {
+            0%, 12% {
+                left: -65%;
+                opacity: 0;
+            }
+            18% {
+                opacity: 1;
+            }
+            52% {
+                left: 125%;
+                opacity: 1;
+            }
+            58%, 100% {
+                left: 125%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes goldPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 1px var(--gold-glow), 0 6px 20px var(--gold-glow);
+            }
+            50% {
+                box-shadow: 0 0 0 1.5px var(--gold-glow-strong), 0 8px 28px var(--gold-glow-strong);
+            }
+        }
+
+        @keyframes badgeShimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -40% 0;
+            }
+        }
+
+        @keyframes badgeBounce {
+            0%, 100% {
+                box-shadow: 0 0 8px var(--gold-glow);
+            }
+            50% {
+                box-shadow: 0 0 16px var(--gold-glow-strong);
+            }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% {
+                transform: scale(.55) rotate(0deg);
+                opacity: .35;
+            }
+            50% {
+                transform: scale(1.18) rotate(22deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes sparkleSpin {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(90deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card.card-new,
+            .card.card-new::before,
+            .new-spark,
+            .badge-new,
+            .badge-new svg {
+                animation: none;
+            }
+        }
+
         .btn-install .lft {
             display: flex;
             align-items: center;
@@ -1463,6 +1693,27 @@
         footer strong {
             color: var(--text-soft);
             font-weight: 600;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .foot-links {
+            margin-bottom: 12px;
+        }
+
+        .foot-links a {
+            color: var(--text-soft);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2px;
+            transition: color .15s ease, border-color .15s ease;
+        }
+
+        .foot-links a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
         }
 
         .topbar-actions {
@@ -1942,6 +2193,91 @@
 
     <main class="wrap">
         <div class="grid">
+
+            <!-- EspArcade -->
+            <div class="card reveal card-new" data-name="EspArcade" data-sub="14 juegos clásicos y emuladores con Gamesek"
+                data-icon="img/esparcade.png">
+                <div class="card-top">
+                    <a class="new-icon-wrap" href="https://espakodi.github.io/esparcade/" target="_blank"
+                        rel="noopener noreferrer" aria-label="Abrir la web de EspArcade">
+                        <img class="addon-icon" src="img/esparcade.png" alt="EspArcade">
+                        <svg class="new-spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12 6.6-.9 11.1-5.4 12-12Z" />
+                        </svg>
+                        <svg class="new-spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12 6.6-.9 11.1-5.4 12-12Z" />
+                        </svg>
+                    </a>
+                    <div class="title-col">
+                        <div class="name-row">
+                            <h2 class="card-name">EspArcade</h2>
+                            <span class="badge-new"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12 6.6-.9 11.1-5.4 12-12Z" />
+                                </svg>Nuevo</span>
+                            <span class="chip g">Juegos</span>
+                        </div>
+                        <div class="card-sub">14 juegos clásicos y emuladores con Gamesek</div>
+                    </div>
+                </div>
+                <div class="div"></div>
+                <div class="card-body">14 minijuegos clásicos para jugar en Kodi con mando a distancia, gamepad, teclado
+                    o pantalla táctil, con Gamesek integrado para emulación. Sucesor de EKGames.</div>
+                <div class="source">
+                    <span class="src-lbl">Fuente</span>
+                    <span class="src-url">https://espakodi.github.io/esparcade/</span>
+                    <button class="copy-btn" data-url="https://espakodi.github.io/esparcade/"
+                        aria-label="Copiar"></button>
+                </div>
+                <div class="card-foot">
+                    <button class="btn-install" onclick="openModal(this)">
+                        <span class="lft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>Cómo instalar</span>
+                        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </button>
+                    <a class="card-new-link" href="https://espakodi.github.io/esparcade/" target="_blank"
+                        rel="noopener noreferrer">Visitar web de EspArcade<svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg></a>
+                </div>
+                <template class="install-tpl">
+                    <div class="step-lbl">Instalación vía repositorio</div>
+                    <ol class="steps">
+                        <li><span class="snum">1</span><span class="stxt">Abre Kodi → <strong>Ajustes</strong>
+                                (engranaje) → <strong>Administrador de archivos</strong> → <strong>Añadir
+                                    fuente</strong></span></li>
+                        <li><span class="snum">2</span><span class="stxt">Pulsa en <strong>&lt;Ninguno&gt;</strong> e
+                                introduce la dirección
+                                <code>https://espakodi.github.io/esparcade/</code>, nómbrala <code>esparcade</code> y
+                                confirma</span></li>
+                        <li><span class="snum">3</span><span class="stxt">Ve a <strong>Add-ons</strong> → icono de
+                                paquete → <strong>Instalar desde archivo ZIP</strong></span></li>
+                        <li><span class="snum">4</span><span class="stxt">Selecciona la fuente <code>esparcade</code> →
+                                <code>repository.esparcade-1.0.0.zip</code></span></li>
+                        <li><span class="snum">5</span><span class="stxt">Ve a <strong>Instalar desde
+                                    repositorio</strong> → <strong>EspArcade Repository</strong> → <strong>Add-ons de
+                                    programas</strong> → <strong>EspArcade</strong> → <strong>Instalar</strong></span>
+                        </li>
+                    </ol>
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        </svg><span>También aparece en <strong>Add-ons de juegos → Proveedor de juegos →
+                                EspArcade</strong>. Si aparece un aviso de seguridad, activa <em>Fuentes
+                                desconocidas</em> en Ajustes → Sistema → Add-ons.</span></div>
+                </template>
+            </div>
 
             <!-- EspaTV -->
             <div class="card reveal" data-name="EspaTV" data-sub="Todo en uno para contenido en castellano"
@@ -2553,9 +2889,15 @@
         </div>
     </main>
 
-    <footer>© <strong><span class="espa-text">Espa</span><em><svg class="kodi-k-inline" viewBox="0 0 24 24" fill="none">
-                    <rect x="0" y="0" width="24" height="24" fill="url(#kodi-grad-inline)" mask="url(#k-mask-inline)" />
-                </svg>odi</em></strong></footer>
+    <footer>
+        <nav class="foot-links" aria-label="Guías">
+            <a href="/ekstreaming/">Guía de AceStream y AceServe para Kodi (EKHorus)</a>
+        </nav>
+        <p>© <strong><span class="espa-text">Espa</span><em><svg class="kodi-k-inline" viewBox="0 0 24 24" fill="none">
+                        <rect x="0" y="0" width="24" height="24" fill="url(#kodi-grad-inline)"
+                            mask="url(#k-mask-inline)" />
+                    </svg>odi</em></strong></p>
+    </footer>
 
     <script>
         (function () {
@@ -2792,12 +3134,13 @@
         }
 
         var grid = document.querySelector('.grid');
-        var cards = Array.from(grid.children);
+        var pinned = Array.from(grid.querySelectorAll('.card-new'));
+        var cards = Array.from(grid.children).filter(function (c) { return !c.classList.contains('card-new'); });
         for (var i = cards.length - 1; i > 0; i--) {
             var j = Math.floor(Math.random() * (i + 1));
-            grid.appendChild(cards[j]);
-            cards.splice(j, 1);
+            cards.push(cards.splice(j, 1)[0]);
         }
+        pinned.concat(cards).forEach(function (c) { grid.appendChild(c); });
 
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e, i) {
