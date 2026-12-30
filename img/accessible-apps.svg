@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logotipo de Accessible Apps">
+  <rect width="512" height="512" rx="112" fill="#FF9F6B"/>
+  <text x="256" y="324" text-anchor="middle" font-family="Outfit, Segoe UI, Arial, sans-serif" font-weight="700" fill="#12151A"><tspan font-size="140">A</tspan><tspan font-size="232" dx="4">A</tspan></text>
+  <circle cx="256" cy="392" r="18" fill="#12151A"/>
+</svg>
