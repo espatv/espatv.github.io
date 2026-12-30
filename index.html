@@ -262,16 +262,6 @@
             --shadow-md: 0 6px 18px rgba(28, 30, 26, .10);
             --shadow-lg: 0 12px 32px rgba(28, 30, 26, .18);
             --espa-grad: linear-gradient(to right, #d97070 0%, #ffe082 100%);
-            --gold-border: #d4a024;
-            --gold-glow: rgba(212, 160, 36, .32);
-            --gold-glow-strong: rgba(235, 184, 52, .52);
-            --gold-sweep: rgba(255, 214, 92, .28);
-            --gold-sweep-core: rgba(255, 245, 196, .58);
-            --gold-chip-bg: #fdf3cf;
-            --gold-chip-text: #7a5200;
-            --gold-badge-grad: linear-gradient(110deg, #b87900 0%, #f5c542 35%, #fff2b2 50%, #f5c542 65%, #b87900 100%);
-            --gold-badge-text: #2a1b00;
-            --gold-spark: #d99b00;
         }
 
         [data-theme="dark"] {
@@ -290,16 +280,6 @@
             --shadow-md: 0 6px 18px rgba(0, 0, 0, .35);
             --shadow-lg: 0 12px 32px rgba(0, 0, 0, .55);
             --espa-grad: linear-gradient(to right, #ffb3b3 0%, #ffe699 100%);
-            --gold-border: #e6b946;
-            --gold-glow: rgba(245, 197, 66, .24);
-            --gold-glow-strong: rgba(255, 219, 107, .48);
-            --gold-sweep: rgba(255, 224, 122, .16);
-            --gold-sweep-core: rgba(255, 246, 204, .40);
-            --gold-chip-bg: #362a10;
-            --gold-chip-text: #ffd86b;
-            --gold-badge-grad: linear-gradient(110deg, #c98a12 0%, #f7ca4f 35%, #fff6c9 50%, #f7ca4f 65%, #c98a12 100%);
-            --gold-badge-text: #241700;
-            --gold-spark: #ffe07a;
         }
 
         [data-palette="teal"] {
@@ -1447,102 +1427,6 @@
             flex-shrink: 0;
         }
 
-        /* Tarjeta destacada con destello dorado y etiqueta Nuevo */
-        .chip.g {
-            color: var(--gold-chip-text);
-            background: var(--gold-chip-bg);
-        }
-
-        .card.card-new {
-            position: relative;
-            border: 1.5px solid var(--gold-border);
-            box-shadow: 0 0 0 1px var(--gold-glow), 0 6px 22px var(--gold-glow);
-            background-image: linear-gradient(160deg, var(--gold-sweep) 0%, transparent 38%, transparent 100%);
-            animation: goldPulse 3.6s ease-in-out infinite;
-        }
-
-        .card.card-new::before {
-            content: '';
-            position: absolute;
-            top: -20%;
-            left: -65%;
-            width: 55%;
-            height: 140%;
-            background: linear-gradient(115deg, transparent 0%, var(--gold-sweep) 38%, var(--gold-sweep-core) 50%, var(--gold-sweep) 62%, transparent 100%);
-            transform: skewX(-18deg);
-            pointer-events: none;
-            z-index: 2;
-            animation: goldSweep 4.8s ease-in-out infinite;
-        }
-
-        .card.card-new:hover {
-            border-color: var(--gold-border);
-            box-shadow: 0 0 0 1px var(--gold-glow-strong), 0 10px 28px var(--gold-glow-strong);
-        }
-
-        .card.card-new>* {
-            position: relative;
-            z-index: 1;
-        }
-
-        .new-icon-wrap {
-            position: relative;
-            display: block;
-            flex-shrink: 0;
-        }
-
-        .new-icon-wrap .addon-icon {
-            border-color: var(--gold-border);
-            box-shadow: 0 0 12px var(--gold-glow);
-        }
-
-        .new-spark {
-            position: absolute;
-            width: 15px;
-            height: 15px;
-            color: var(--gold-spark);
-            pointer-events: none;
-            filter: drop-shadow(0 0 4px var(--gold-glow-strong));
-            animation: sparkleTwinkle 2.4s ease-in-out infinite;
-        }
-
-        .new-spark.s1 {
-            top: -6px;
-            right: -6px;
-        }
-
-        .new-spark.s2 {
-            bottom: -4px;
-            left: -5px;
-            width: 11px;
-            height: 11px;
-            animation-delay: 1.2s;
-        }
-
-        .badge-new {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 9px 2px 7px;
-            border-radius: 999px;
-            background: var(--gold-badge-grad);
-            background-size: 240% 100%;
-            color: var(--gold-badge-text);
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            box-shadow: 0 0 10px var(--gold-glow);
-            animation: badgeShimmer 3.2s linear infinite, badgeBounce 2.8s ease-in-out infinite;
-        }
-
-        .badge-new svg {
-            width: 11px;
-            height: 11px;
-            flex-shrink: 0;
-            animation: sparkleSpin 4s ease-in-out infinite;
-        }
-
         .card-web-link {
             display: inline-flex;
             align-items: center;
@@ -1556,10 +1440,6 @@
             text-decoration: none;
             opacity: 0.9;
             transition: opacity .15s ease, color .15s ease;
-        }
-
-        .card.card-new .card-web-link {
-            color: var(--gold-chip-text);
         }
 
         .card-web-link:hover {
@@ -1923,101 +1803,6 @@
         [data-theme="dark"] .extra-card.is-a11y .extra-btn-primary:hover {
             background: #ffb287;
             border-color: #ffb287;
-        }
-
-        @keyframes goldSweep {
-
-            0%,
-            12% {
-                left: -65%;
-                opacity: 0;
-            }
-
-            18% {
-                opacity: 1;
-            }
-
-            52% {
-                left: 125%;
-                opacity: 1;
-            }
-
-            58%,
-            100% {
-                left: 125%;
-                opacity: 0;
-            }
-        }
-
-        @keyframes goldPulse {
-
-            0%,
-            100% {
-                box-shadow: 0 0 0 1px var(--gold-glow), 0 6px 20px var(--gold-glow);
-            }
-
-            50% {
-                box-shadow: 0 0 0 1.5px var(--gold-glow-strong), 0 8px 28px var(--gold-glow-strong);
-            }
-        }
-
-        @keyframes badgeShimmer {
-            0% {
-                background-position: 200% 0;
-            }
-
-            100% {
-                background-position: -40% 0;
-            }
-        }
-
-        @keyframes badgeBounce {
-
-            0%,
-            100% {
-                box-shadow: 0 0 8px var(--gold-glow);
-            }
-
-            50% {
-                box-shadow: 0 0 16px var(--gold-glow-strong);
-            }
-        }
-
-        @keyframes sparkleTwinkle {
-
-            0%,
-            100% {
-                transform: scale(.55) rotate(0deg);
-                opacity: .35;
-            }
-
-            50% {
-                transform: scale(1.18) rotate(22deg);
-                opacity: 1;
-            }
-        }
-
-        @keyframes sparkleSpin {
-
-            0%,
-            100% {
-                transform: scale(1) rotate(0deg);
-            }
-
-            50% {
-                transform: scale(1.2) rotate(90deg);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .card.card-new,
-            .card.card-new::before,
-            .new-spark,
-            .badge-new,
-            .badge-new svg {
-                animation: none;
-            }
         }
 
         .btn-install .lft {
@@ -2826,29 +2611,16 @@
         <div class="grid">
 
             <!-- EspArcade -->
-            <div class="card reveal card-new" data-name="EspArcade"
+            <div class="card reveal" data-name="EspArcade"
                 data-sub="14 juegos clásicos y emuladores con Gamesek" data-icon="img/esparcade.png">
                 <div class="card-top">
-                    <a class="new-icon-wrap" href="https://espakodi.github.io/esparcade/" target="_blank"
+                    <a class="apk-icon-link" href="https://espakodi.github.io/esparcade/" target="_blank"
                         rel="noopener noreferrer" aria-label="Abrir la web de EspArcade">
-                        <img class="addon-icon" src="img/esparcade.png" alt="EspArcade">
-                        <svg class="new-spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path
-                                d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12 6.6-.9 11.1-5.4 12-12Z" />
-                        </svg>
-                        <svg class="new-spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path
-                                d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12 6.6-.9 11.1-5.4 12-12Z" />
-                        </svg>
+                        <img class="addon-icon" src="img/esparcade.png" loading="lazy" alt="EspArcade">
                     </a>
                     <div class="title-col">
                         <div class="name-row">
-                            <h2 class="card-name">EspArcade</h2>
-                            <span class="badge-new"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path
-                                        d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12 6.6-.9 11.1-5.4 12-12Z" />
-                                </svg>Nuevo</span>
-                            <span class="chip g">Juegos</span>
+                            <h2 class="card-name">EspArcade</h2><span class="chip t">Juegos</span>
                         </div>
                         <div class="card-sub">14 juegos clásicos y emuladores con Gamesek</div>
                     </div>
@@ -4374,13 +4146,11 @@
         }
 
         var grid = document.querySelector('.grid');
-        var pinned = Array.from(grid.querySelectorAll('.card-new'));
-        var cards = Array.from(grid.children).filter(function (c) { return !c.classList.contains('card-new'); });
-        for (var i = cards.length - 1; i > 0; i--) {
+        var orderedCards = Array.from(grid.children);
+        for (var i = orderedCards.length - 1; i > 0; i--) {
             var j = Math.floor(Math.random() * (i + 1));
-            cards.push(cards.splice(j, 1)[0]);
+            orderedCards.push(orderedCards.splice(j, 1)[0]);
         }
-        var orderedCards = pinned.concat(cards);
         var currentCols = 0;
 
         function getColCount() {
