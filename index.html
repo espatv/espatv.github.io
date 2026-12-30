@@ -10,8 +10,8 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="theme-color" content="#114a43">
     <link rel="canonical" href="https://espatv.github.io/">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="img/espakodilogo.jpg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="img/espatv.png">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://espatv.github.io/">
@@ -918,11 +918,15 @@
             align-items: center;
             gap: 7px;
             padding: 10px 18px;
+            border: none;
+            background: transparent;
             color: #9ae9d9;
+            font: inherit;
             font-size: 0.88rem;
             font-weight: 500;
             text-decoration: none;
             letter-spacing: 0.02em;
+            cursor: pointer;
             transition: background 0.2s;
         }
 
@@ -956,7 +960,15 @@
         }
 
         .src-dialog {
-            max-width: 360px;
+            max-width: 480px;
+        }
+
+        .src-body {
+            overflow-y: auto;
+            padding: 16px 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
         .src-url-row {
@@ -967,26 +979,25 @@
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 8px;
-            margin: 16px 20px 0;
         }
 
         .src-url-row code {
             flex: 1;
             font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             color: var(--primary);
             word-break: break-all;
         }
 
         .src-steps {
-            margin: 14px 20px 16px;
+            margin: 0;
             padding-left: 1.4em;
             display: flex;
             flex-direction: column;
             gap: 8px;
             font-size: 0.88rem;
             color: var(--text-soft);
-            line-height: 1.45;
+            line-height: 1.5;
         }
 
         .src-steps li::marker {
@@ -994,14 +1005,75 @@
             font-weight: 600;
         }
 
+        .src-steps strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .src-steps code {
+            font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+            font-size: 0.82rem;
+            color: var(--primary);
+        }
+
+        .src-box {
+            padding: 12px 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: var(--text-soft);
+            line-height: 1.5;
+        }
+
+        .src-box-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-mute);
+            margin-bottom: 8px;
+        }
+
+        .src-box ul {
+            margin: 0;
+            padding-left: 1.2em;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .src-box strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .src-tip {
+            padding: 12px 14px;
+            background: var(--warn-soft);
+            border: 1px solid var(--warn-border);
+            border-left: 3px solid var(--warn);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            line-height: 1.5;
+        }
+
+        .src-tip strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
         .src-full-link {
             display: block;
             text-align: center;
-            padding: 12px 20px 18px;
-            font-size: 0.85rem;
+            padding: 12px 20px 16px;
+            font-size: 0.86rem;
+            font-weight: 500;
             color: var(--primary);
             text-decoration: none;
             border-top: 1px solid var(--border);
+            flex-shrink: 0;
         }
 
         .src-full-link:hover {
@@ -1043,13 +1115,24 @@
         }
 
         .grid {
-            columns: 3 340px;
-            column-gap: 18px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+            gap: 18px;
+            align-items: start;
         }
 
-        .card {
-            break-inside: avoid;
-            margin-bottom: 18px;
+        .grid.is-masonry {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .grid-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
         .card {
@@ -1152,40 +1235,114 @@
         }
 
         .feat-lbl {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
             font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--text-mute);
-            margin: 14px 0 8px;
+            margin: 14px 0 6px;
+        }
+
+        .feat-hint {
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--text-mute);
+            opacity: 0.85;
         }
 
         .feat {
             list-style: none;
             display: grid;
-            gap: 9px;
+            gap: 0;
         }
 
         .feat li {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            font-size: 0.9rem;
-            color: var(--text-soft);
-            line-height: 1.5;
+            border-bottom: 1px solid var(--border);
         }
 
-        .feat li svg {
-            width: 16px;
-            height: 16px;
+        .feat li:last-child {
+            border-bottom: none;
+        }
+
+        .feat details {
+            width: 100%;
+        }
+
+        .feat summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 6px;
+            margin: 0 -6px;
+            border-radius: 7px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--text-soft);
+            font-weight: 500;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+            transition: background .16s, color .16s;
+        }
+
+        .feat summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .feat summary:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .feat details[open] > summary {
+            color: var(--text);
+        }
+
+        .feat summary:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .feat-chk {
+            width: 15px;
+            height: 15px;
             flex-shrink: 0;
-            margin-top: 3px;
             color: var(--primary);
         }
 
-        .feat li b {
-            color: var(--text);
-            font-weight: 600;
+        .feat-ttl {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .feat-chev {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            color: var(--text-mute);
+            transition: transform .2s ease, color .16s;
+        }
+
+        .feat summary:hover .feat-chev,
+        .feat details[open]>summary .feat-chev {
+            color: var(--primary);
+        }
+
+        .feat details[open]>summary .feat-chev {
+            transform: rotate(180deg);
+        }
+
+        .feat-desc {
+            padding: 1px 22px 9px 25px;
+            font-size: 0.88rem;
+            color: var(--text-soft);
+            line-height: 1.5;
         }
 
         .feat-more {
@@ -2578,8 +2735,8 @@
         <div class="dialog src-dialog" role="dialog" aria-modal="true" aria-labelledby="src-dialog-title">
             <div class="modal-head">
                 <div class="modal-info">
-                    <div class="modal-name" id="src-dialog-title">Añadir fuente en Kodi</div>
-                    <div class="modal-sub">loiolo.io · todos los addons</div>
+                    <div class="modal-name" id="src-dialog-title">Fuente única en Kodi</div>
+                    <div class="modal-sub">loiolo.io · sin añadir una fuente por cada addon</div>
                 </div>
                 <button class="modal-x" id="srcClose" aria-label="Cerrar">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -2589,21 +2746,39 @@
                     </svg>
                 </button>
             </div>
-            <div class="src-url-row">
-                <code>https://loiolo.io/</code>
-                <button class="copy-btn" data-url="https://loiolo.io/" aria-label="Copiar URL"></button>
+            <div class="src-body">
+                <div class="src-url-row">
+                    <code>https://loiolo.io/</code>
+                    <button class="copy-btn" data-url="https://loiolo.io/" aria-label="Copiar URL"></button>
+                </div>
+                <ol class="src-steps">
+                    <li>Ve a <strong>Ajustes</strong> → <strong>Explorador de archivos</strong> → <strong>Añadir
+                            fuente</strong>.</li>
+                    <li>Pulsa en <strong>&lt;Ninguno&gt;</strong>, escribe la dirección de arriba y acepta.</li>
+                    <li>Ponle un nombre corto (por ejemplo <em>lo</em>) y acepta.</li>
+                    <li>Entra en <strong>Add-ons</strong> → icono de paquete → <strong>Instalar desde archivo
+                            zip</strong>, elige la fuente y pulsa en <code>repository.loiolink-1.0.0.zip</code>.</li>
+                    <li>Vuelve atrás y entra en <strong>Instalar desde repositorio</strong> → <strong>loiolink
+                            Repository</strong>.</li>
+                </ol>
+                <div class="src-box">
+                    <div class="src-box-title">Dónde ver los addons y repositorios</div>
+                    <ul>
+                        <li>En <strong>Add-ons de vídeo</strong> aparecen <strong>EspaTV</strong> y
+                            <strong>TopZilla</strong>.
+                        </li>
+                        <li>En <strong>Add-ons de programa</strong> aparecen <strong>loiolink</strong>, <strong>Flow
+                                FavManager</strong> y <strong>loiolog</strong>.</li>
+                        <li>En <strong>Repositorios de add-ons</strong> tienes también sus repositorios por separado,
+                            por si prefieres instalarlos aparte.</li>
+                    </ul>
+                </div>
+                <div class="src-tip">
+                    <strong>¿Y el resto de addons?</strong> No todos están directamente dentro de <strong>loiolink Repository</strong>. Una vez instales <strong>EspaTV</strong> desde aquí, abre su apartado <strong>EspaKodi Addons</strong> y podrás instalar el resto del ecosistema (EspaDaily, AtresDaily, StreamNinja, DebridTV, EKSkin, EKHorus y demás) sin añadir más fuentes.
+                </div>
             </div>
-            <ol class="src-steps">
-                <li>Ajustes → Explorador de archivos → Añadir fuente</li>
-                <li>Pulsa <strong>&lt;Ninguno&gt;</strong>, escribe la dirección de arriba y acepta</li>
-                <li>Dale un nombre (ej. <em>lo</em>) y acepta</li>
-                <li>Add-ons → Instalar desde zip → selecciona la fuente → elige <em>repository.loiolink-x.x.x.zip</em>
-                </li>
-                <li>Add-ons → Instalar desde repositorio → loiolink Repository → ahí se encuentran los add-ons y otros
-                    repositorios</li>
-            </ol>
-            <a href="https://loiolo.io/" target="_blank" rel="noopener noreferrer" class="src-full-link">Ver
-                instrucciones completas →</a>
+            <a href="https://loiolo.io/" target="_blank" rel="noopener noreferrer" class="src-full-link">Visitar web de
+                loiolo.io →</a>
         </div>
     </div>
 
@@ -2630,10 +2805,10 @@
                 pantalla, YouTube, Dailymotion, radio, podcasts, control remoto web, gestión de favoritos, noticias,
                 visor de logs, deportes y más.</p>
             <div class="hero-cta-split">
-                <a href="https://loiolo.io/" class="hero-cta" target="_blank" rel="noopener noreferrer">
+                <button type="button" class="hero-cta" id="heroCtaBtn">
                     Fuente única<span class="cta-extra"> · todos los addons</span>
-                </a>
-                <button class="hero-info-btn" id="heroInfoBtn" aria-label="Más información">
+                </button>
+                <button type="button" class="hero-info-btn" id="heroInfoBtn" aria-label="Más información">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
@@ -2729,9 +2904,12 @@
                                     programas</strong> → <strong>EspArcade</strong> → <strong>Instalar</strong></span>
                         </li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>También aparece en <strong>Add-ons de juegos → Proveedor de juegos →
                                 EspArcade</strong>. Si aparece un aviso de seguridad, activa <em>Fuentes
                                 desconocidas</em> en Ajustes → Sistema → Add-ons.</span></div>
@@ -2805,9 +2983,12 @@
                                     repositorio</strong> → <strong>EspaTV Repository</strong> → <strong>Add-ons de
                                     vídeo</strong> → <strong>EspaTV</strong> → <strong>Instalar</strong></span></li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Si aparece un aviso de seguridad activa <em>Fuentes desconocidas</em> en Ajustes
                             (engranaje) →
                             Sistema → Add-ons.</span></div>
@@ -2869,9 +3050,12 @@
                                     de vídeo</strong> → <strong>EspaDaily</strong> → <strong>Instalar</strong></span>
                         </li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Sin el repositorio el addon funciona, pero no recibirás actualizaciones
                             automáticas.</span></div>
                 </template>
@@ -2938,9 +3122,12 @@
                                     de vídeo</strong> → <strong>AtresDaily</strong> → <strong>Instalar</strong></span>
                         </li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Si aparece un aviso de seguridad activa <em>Fuentes desconocidas</em> en Ajustes
                             (engranaje) →
                             Sistema → Add-ons.</span></div>
@@ -3002,9 +3189,12 @@
                                     de vídeo</strong> → <strong>TopZilla</strong> → <strong>Instalar</strong></span>
                         </li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Sin el repositorio TopZilla funciona, pero no recibirá actualizaciones
                             automáticas.</span></div>
                 </template>
@@ -3083,9 +3273,12 @@
                             disponibles públicamente en internet, sin saltar muros de pago ni romper protecciones de
                             acceso.</p>
                     </div>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>La legalidad del contenido reproducido depende de los servidores de origen y del
                             propio usuario.</span></div>
                 </template>
@@ -3107,60 +3300,201 @@
                 <div class="card-body">
                     Un sistema privado y local que funciona sin instalar aplicaciones ni registrarse. Pensado para que
                     Kodi sea más fácil y cómodo que nunca.
-                    <div class="feat-lbl">Características principales</div>
+                    <div class="feat-lbl"><span>Características principales</span><span class="feat-hint">Pulsa para
+                            ver</span></div>
                     <ul class="feat">
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Mando a distancia:</b> controla lo que estás viendo, navega por los menús o
-                                consulta y gestiona tus addons desde la web.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Toda tu colección:</b> navega por tus películas, series y música desde el
-                                navegador y reprodúcelas en la TV.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Streaming de Kodi al móvil:</b> envía el vídeo desde el televisor para verlo
-                                en la pantalla de tu móvil, tablet o PC.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Favoritos:</b> elimina, reordena o edita accesos directos a películas, series
-                                o secciones de addons desde el navegador.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Escribe sin usar el mando:</b> escribe búsquedas o enlaces largos en el
-                                navegador y aparecen al instante en Kodi.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Copiar y pegar:</b> pega texto en buscadores de Kodi o copia nombres de
-                                elementos con el menú contextual.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Envío de vídeos, torrents, M3U o AceStream</b> para reproducirlos al vuelo,
-                                grabarlos o guardarlos en local.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Escáner web y Telegram:</b> rastrea páginas y canales de Telegram para
-                                recopilar y reproducir torrents, m3u y vídeos.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Instalación de addons:</b> envía ZIPs, repositorios o APKs desde el navegador
-                                para instalarlos al instante.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Grabación HLS:</b> graba transmisiones en directo o programa
-                                grabaciones.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Explorador de archivos:</b> navega por carpetas y gestiona fuentes.</span>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Mando a distancia</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Controla lo que estás viendo, navega por los menús o consulta y
+                                    gestiona tus addons desde la web.</div>
+                            </details>
                         </li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Apagado y reinicio:</b> apaga, reinicia o suspende el equipo
-                                remotamente.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg><span><b>Copia de seguridad:</b> guarda o restaura tus addons, favoritos y
-                                fuentes.</span></li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Toda tu colección</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Navega por tus películas, series y música desde el navegador y
+                                    reprodúcelas en la TV.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Streaming de Kodi al móvil</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Envía el vídeo desde el televisor para verlo en la pantalla de tu
+                                    móvil, tablet o PC.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Favoritos</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Elimina, reordena o edita accesos directos a películas, series o
+                                    secciones de addons desde el navegador.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Escribe sin usar el mando</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Escribe búsquedas o enlaces largos en el navegador y aparecen al
+                                    instante en Kodi.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Copiar y pegar</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Pega texto en buscadores de Kodi o copia nombres de elementos con
+                                    el menú contextual.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Envío de vídeos, torrents, M3U o AceStream</span><svg
+                                        class="feat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Para reproducirlos al vuelo, grabarlos o guardarlos en local.
+                                </div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Escáner web y Telegram</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Rastrea páginas y canales de Telegram para recopilar y reproducir
+                                    torrents, m3u y vídeos.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Instalación de addons</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Envía ZIPs, repositorios o APKs desde el navegador para
+                                    instalarlos al instante.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Grabación HLS</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Graba transmisiones en directo o programa grabaciones.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Explorador de archivos</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Navega por carpetas y gestiona fuentes.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Apagado y reinicio</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Apaga, reinicia o suspende el equipo remotamente.</div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="feat-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg><span class="feat-ttl">Copia de seguridad</span><svg class="feat-chev"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg></summary>
+                                <div class="feat-desc">Guarda o restaura tus addons, favoritos y fuentes.</div>
+                            </details>
+                        </li>
                     </ul>
                     <div class="feat-more">¡Y mucho más! Pruébalo y descubre todo lo que puede hacer.</div>
                 </div>
@@ -3209,9 +3543,12 @@
                                     de programa</strong> → <strong>loiolink</strong> → <strong>Instalar</strong></span>
                         </li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Si la pantalla parece colgada tras instalar el ZIP, espera 10-15 s y reintenta.
                             Fuente alternativa: <code>https://espatv.github.io/loiolink/</code></span></div>
                 </template>
@@ -3404,9 +3741,12 @@
                                     repositorio</strong> → <strong>DebridTV Repository</strong> → <strong>Add-ons de
                                     vídeo</strong> → <strong>DebridTV</strong> → <strong>Instalar</strong></span></li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Fuente alternativa: <code>https://fullstackcurso.github.io/debridtv/</code>. Si
                             aparece un aviso de seguridad, activa <em>Fuentes desconocidas</em> en Ajustes → Sistema →
                             Add-ons.</span></div>
@@ -3421,9 +3761,12 @@
                             también comparte con otros lo que estás viendo.</p>
                         <p>Este es un software gratuito.</p>
                     </div>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Debrid y P2P son tecnologías duales y neutrales, así que úsalas con
                             responsabilidad. Eres responsable del contenido al que accedes y de respetar la ley de tu
                             país y los términos de tu servicio Debrid.</span></div>
@@ -3495,9 +3838,12 @@
                                     repositorio</strong> → <strong>EKSkin Repository</strong> → <strong>Aspecto</strong>
                                 → <strong>EKSkin</strong> → <strong>Instalar</strong></span></li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Requiere Kodi 21 Omega. Si ya tenías la skin instalada a mano desde ZIP,
                             desinstálala antes para recibir actualizaciones automáticas.</span></div>
                 </template>
@@ -3569,9 +3915,12 @@
                                     repositorio</strong> → <strong>EKHorus Repository</strong> → <strong>Add-ons de
                                     programa</strong> → <strong>EKHorus</strong> → <strong>Instalar</strong></span></li>
                     </ol>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>Si aparece un aviso de seguridad, activa <em>Fuentes desconocidas</em> en Ajustes →
                             Sistema → Add-ons.</span></div>
                 </template>
@@ -3581,15 +3930,18 @@
                         <p><strong>EKHorus no incluye, no aloja y no distribuye ningún enlace ni ningún
                                 contenido.</strong> Es únicamente un reproductor.</p>
                     </div>
-                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path
-                                d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
                         </svg><span>La tecnología AceStream es legal. La legalidad de un contenido concreto depende de
                             sus derechos de emisión y es responsabilidad de quien lo reproduce.</span></div>
                 </template>
             </div>
 
-            <!-- EspaKodi Android y Windows -->
+            <!-- EspaKodi Android, Windows, LibreELEC y CoreELEC -->
             <div class="card reveal" data-name="EspaKodi" data-sub="Kodi preconfigurado en español">
                 <div class="card-top">
                     <a class="apk-icon-link" href="https://espakodi.github.io/apk/" target="_blank"
@@ -3599,14 +3951,14 @@
                     <div class="title-col">
                         <div class="name-row">
                             <h2 class="card-name">EspaKodi</h2><span class="chip t">Android</span><span
-                                class="chip t">Windows</span>
+                                class="chip t">PC</span>
                         </div>
                         <div class="card-sub">Kodi preconfigurado en español</div>
                     </div>
                 </div>
                 <div class="div"></div>
-                <div class="card-body">Instalar y disfrutar. Lo tienes todo desde el primer arranque: disponible como
-                    APK para Android y en instalador (.exe) o versión portable (.zip) para Windows.</div>
+                <div class="card-body">Instalar y disfrutar. Lo tienes todo desde el primer arranque, disponible para
+                    Android (APK), Windows (instalador o portable), LibreELEC y CoreELEC.</div>
                 <div class="card-foot card-foot-stack">
                     <a class="btn-install" href="https://espakodi.github.io/apk/" target="_blank"
                         rel="noopener noreferrer">
@@ -3630,6 +3982,37 @@
                                 <line x1="8" y1="21" x2="16" y2="21" />
                                 <line x1="12" y1="17" x2="12" y2="21" />
                             </svg>EspaKodi para Windows</span>
+                        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                    <a class="btn-install btn-install-alt" href="https://espakodi.github.io/ekLibreELEC/"
+                        target="_blank" rel="noopener noreferrer">
+                        <span class="lft"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <g transform="rotate(45 12 12)" fill="currentColor">
+                                    <rect x="2.6" y="8.2" width="4.4" height="7.6" rx="1.4" />
+                                    <rect x="8.2" y="2.6" width="7.6" height="4.4" rx="1.4" />
+                                    <rect x="17" y="8.2" width="4.4" height="7.6" rx="1.4" />
+                                    <rect x="8.2" y="17" width="7.6" height="4.4" rx="1.4" />
+                                </g>
+                                <path d="M10.3 9.2v5.6M10.3 12l3.4-2.8M11.6 11.1l2.3 3.7" stroke="currentColor"
+                                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>ekLibreELEC (LibreELEC)</span>
+                        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                    <a class="btn-install btn-install-alt" href="https://espakodi.github.io/ekCoreELEC/" target="_blank"
+                        rel="noopener noreferrer">
+                        <span class="lft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4.72 6.71A9 9 0 1 1 4.72 17.29" stroke-width="2.4" />
+                                <path d="M9.8 8.4v7.2M9.8 12l4.4-3.6M11.3 10.9l3.1 4.7" stroke-width="2.1" />
+                            </svg>ekCoreELEC (CoreELEC)</span>
                         <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                             stroke-linecap="round">
                             <line x1="5" y1="12" x2="19" y2="12" />
@@ -3750,9 +4133,12 @@
             var srcOverlay = document.getElementById('srcOverlay');
             function openSrcModal() { srcOverlay.classList.add('open'); }
             function closeSrcModal() { srcOverlay.classList.remove('open'); }
-            document.getElementById('heroInfoBtn').addEventListener('click', function (e) {
-                e.stopPropagation();
-                openSrcModal();
+            ['heroCtaBtn', 'heroInfoBtn'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    openSrcModal();
+                });
             });
             document.getElementById('srcClose').addEventListener('click', closeSrcModal);
             srcOverlay.addEventListener('click', function (e) {
@@ -3994,7 +4380,45 @@
             var j = Math.floor(Math.random() * (i + 1));
             cards.push(cards.splice(j, 1)[0]);
         }
-        pinned.concat(cards).forEach(function (c) { grid.appendChild(c); });
+        var orderedCards = pinned.concat(cards);
+        var currentCols = 0;
+
+        function getColCount() {
+            var w = grid.clientWidth;
+            return Math.max(1, Math.min(3, Math.floor((w + 18) / (340 + 18))));
+        }
+
+        function layoutGrid(force) {
+            var cols = getColCount();
+            if (!force && cols === currentCols) return;
+            currentCols = cols;
+            grid.classList.add('is-masonry');
+            while (grid.firstChild) grid.removeChild(grid.firstChild);
+            var colEls = [];
+            for (var c = 0; c < cols; c++) {
+                var col = document.createElement('div');
+                col.className = 'grid-col';
+                grid.appendChild(col);
+                colEls.push(col);
+            }
+            if (cols === 1) {
+                orderedCards.forEach(function (card) { colEls[0].appendChild(card); });
+                return;
+            }
+            var heights = [];
+            for (var h = 0; h < cols; h++) heights.push(0);
+            orderedCards.forEach(function (card) {
+                var target = 0;
+                for (var k = 1; k < cols; k++) {
+                    if (heights[k] < heights[target]) target = k;
+                }
+                colEls[target].appendChild(card);
+                heights[target] += card.offsetHeight + 18;
+            });
+        }
+
+        layoutGrid(true);
+        window.addEventListener('resize', function () { layoutGrid(false); });
 
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e, i) {

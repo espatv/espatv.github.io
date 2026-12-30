@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#9ae9d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="2" y="3" width="20" height="14" rx="2" fill="#114a43"/>
-  <path d="M8 21h8M12 17v4"/>
-  <polygon points="10 8 16 11 10 14" fill="#9ae9d9" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#c60b1e"/>
+    <rect y="15" width="64" height="34" fill="#ffc400"/>
+    <path d="M20 51.5Q32 46.5 44 51.5" fill="none" stroke="#ffc400" stroke-width="8" stroke-linecap="round"/>
+    <rect x="9.5" y="13.5" width="45" height="31" rx="7" fill="#8c0914"/>
+    <rect x="14" y="18" width="36" height="22" rx="3.5" fill="#fff"/>
+    <polygon points="27.5,22 39.5,29 27.5,36" fill="#c60b1e"/>
+    <path d="M20 51.5Q32 46.5 44 51.5" fill="none" stroke="#8c0914" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
 </svg>
